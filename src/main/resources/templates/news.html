@@ -1,130 +1,289 @@
 
-package moneylens;
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>금융 뉴스 | MONEY LENS</title>
 
-import com.rometools.rome.feed.synd.SyndEntry;
-import com.rometools.rome.feed.synd.SyndFeed;
-import com.rometools.rome.io.SyndFeedInput;
-import com.rometools.rome.io.XmlReader;
-
-import org.springframework.stereotype.Service;
-
-import java.net.URL;
-import java.net.URLConnection;
-import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.List;
-
-@Service
-public class NewsService {
-
-    // 경제 뉴스
-    public List<NewsArticle> getEconomyNews() {
-        return getNews(
-                "https://news.google.com/rss/search?q=%EA%B2%BD%EC%A0%9C&hl=ko&gl=KR&ceid=KR:ko",
-                "경제"
-        );
-    }
-
-    // 증권 뉴스
-    public List<NewsArticle> getStockNews() {
-        return getNews(
-                "https://news.google.com/rss/search?q=%EC%A6%9D%EA%B6%8C%20OR%20%EC%A3%BC%EC%8B%9D&hl=ko&gl=KR&ceid=KR:ko",
-                "증권"
-        );
-    }
-
-    // RSS 데이터 가져오기
-    private List<NewsArticle> getNews(
-            String rssUrl,
-            String category) {
-
-        List<NewsArticle> articles = new ArrayList<>();
-
-        try {
-            URL url = new URL(rssUrl);
-            URLConnection connection = url.openConnection();
-
-            connection.setConnectTimeout(10000);
-            connection.setReadTimeout(10000);
-            connection.setRequestProperty(
-                    "User-Agent",
-                    "Mozilla/5.0"
-            );
-
-            try (InputStream stream = connection.getInputStream()) {
-
-                SyndFeedInput input = new SyndFeedInput();
-                SyndFeed feed = input.build(new XmlReader(stream));
-
-                for (SyndEntry entry : feed.getEntries()) {
-
-                    String title = entry.getTitle();
-                    String link = entry.getLink();
-
-                    String description = "";
-
-                    if (entry.getDescription() != null) {
-                        description =
-                                entry.getDescription().getValue();
-                    }
-
-                    if (description != null) {
-                        description = description
-                                .replaceAll("<[^>]*>", " ")
-                                .replaceAll("\\s+", " ")
-                                .trim();
-                    }
-
-                    Date publishedDate = entry.getPublishedDate();
-
-                    if (publishedDate == null) {
-                        publishedDate = entry.getUpdatedDate();
-                    }
-
-                    // Google 뉴스의 출처 정보
-                    String source = "Google 뉴스";
-
-                    if (entry.getSource() != null
-                            && entry.getSource().getTitle() != null) {
-                        source = entry.getSource().getTitle();
-                    }
-
-                    NewsArticle article = new NewsArticle(
-                            title,
-                            link,
-                            description,
-                            publishedDate,
-                            source,
-                            category
-                    );
-
-                    articles.add(article);
-                }
-            }
-
-            System.out.println(
-                    category + " 뉴스 수집 성공: "
-                    + articles.size() + "건"
-            );
-
-        } catch (Exception e) {
-            System.err.println(
-                    category + " 뉴스 수집 실패: " + rssUrl
-            );
-            e.printStackTrace();
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        articles.sort(
-                Comparator.comparing(
-                        NewsArticle::getPublishedDate,
-                        Comparator.nullsLast(
-                                Comparator.reverseOrder()
-                        )
-                )
-        );
+        body {
+            font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+            background: #f5f7f5;
+            color: #26382e;
+        }
 
-        return articles;
-    }
-}
+        header {
+            background: #ffffff;
+            padding: 22px 8%;
+            border-bottom: 1px solid #e5ebe6;
+        }
+
+        .logo {
+            color: #245c46;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            margin-bottom: 12px;
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .page-description {
+            color: #849087;
+            margin-bottom: 35px;
+            font-size: 15px;
+        }
+
+        /* 뉴스 카테고리 */
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .tab {
+            padding: 12px 27px;
+            border-radius: 25px;
+            text-decoration: none;
+            color: #65736a;
+            background: #ffffff;
+            border: 1px solid #e3e9e4;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .tab:hover {
+            background: #eaf2ec;
+        }
+
+        .tab.active {
+            background: #245c46;
+            color: #ffffff;
+            border-color: #245c46;
+        }
+
+        /* 뉴스 카드 */
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .news-card {
+            background: #ffffff;
+            border: 1px solid #e8ede9;
+            border-radius: 15px;
+            padding: 25px 28px;
+            transition: 0.2s;
+        }
+
+        .news-card:hover {
+            border-color: #b5cbbd;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(36, 92, 70, 0.06);
+        }
+
+        .news-source {
+            color: #39805c;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .news-title {
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.5;
+            color: #26382e;
+            text-decoration: none;
+        }
+
+        .news-title:hover {
+            color: #39805c;
+        }
+
+        .news-description {
+            color: #78847c;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-top: 12px;
+        }
+
+        .news-date {
+            color: #a0aaa3;
+            font-size: 12px;
+            margin-top: 17px;
+        }
+
+        /* 뉴스가 없을 때 */
+        .empty-state {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 65px 20px;
+            text-align: center;
+            border: 1px solid #e8ede9;
+        }
+
+        .empty-state h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: #8a958d;
+            font-size: 14px;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 12px 23px;
+            background: #245c46;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back-button:hover {
+            background: #194633;
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px;
+            color: #a0aaa3;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin-top: 35px;
+            }
+
+            .page-title {
+                font-size: 25px;
+            }
+
+            .news-card {
+                padding: 20px;
+            }
+
+            .news-title {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="/" class="logo">MONEY LENS</a>
+</header>
+
+<main class="container">
+
+    <h1 class="page-title">오늘의 금융 뉴스</h1>
+
+    <p class="page-description">
+        경제와 금융시장의 주요 소식을 한눈에 확인하세요.
+    </p>
+
+    <!-- 뉴스 카테고리 -->
+    <nav class="tabs">
+
+        <a href="/news?category=경제"
+           class="tab"
+           th:classappend="${category == '경제'} ? ' active' : ''">
+            경제 뉴스
+        </a>
+
+        <a href="/news?category=증권"
+           class="tab"
+           th:classappend="${category == '증권'} ? ' active' : ''">
+            증권 뉴스
+        </a>
+
+    </nav>
+
+    <!-- 뉴스 목록 -->
+    <section class="news-list"
+             th:if="${articles != null and !#lists.isEmpty(articles)}">
+
+        <article class="news-card"
+                 th:each="article : ${articles}">
+
+            <div class="news-source"
+                 th:text="${article.source}">
+                언론사
+            </div>
+
+            <a class="news-title"
+               th:href="${article.link}"
+               target="_blank"
+               rel="noopener noreferrer"
+               th:text="${article.title}">
+                뉴스 제목
+            </a>
+
+            <p class="news-description"
+               th:if="${article.description != null and !#strings.isEmpty(article.description)}"
+               th:text="${article.description}">
+                뉴스 요약
+            </p>
+
+            <div class="news-date"
+                 th:if="${article.publishedDate != null}"
+                 th:text="${#dates.format(article.publishedDate, 'yyyy-MM-dd HH:mm')}">
+                발행일
+            </div>
+
+        </article>
+
+    </section>
+
+    <!-- 뉴스가 없을 때 -->
+    <section class="empty-state"
+             th:if="${articles == null or #lists.isEmpty(articles)}">
+
+        <h3>현재 가져올 수 있는 뉴스가 없습니다.</h3>
+
+        <p>
+            뉴스 데이터를 불러오지 못했습니다.
+            잠시 후 다시 확인해 주세요.
+        </p>
+
+    </section>
+
+    <!-- 메인 페이지 이동 -->
+    <a href="/" class="back-button">
+        ← 메인으로 돌아가기
+    </a>
+
+</main>
+
+<footer>
+    © 2026 MONEY LENS. All rights reserved.
+</footer>
+
+</body>
+</html>
