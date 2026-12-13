@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONEY LENS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MONEY LENS</div>
+</header>
+
+<main>
+
+    <!-- 메인 소개 -->
+    <section class="intro">
+        <h1>나에게 맞는 금융생활을 시작하세요.</h1>
+        <p>청년을 위한 금융상품과 지원정책을 한곳에서 확인하세요.</p>
+    </section>
+
+    <!-- 주요 서비스 -->
+    <section class="services">
+
+        <div class="service">
+            <h3>💰 예금·적금 비교</h3>
+            <p>은행별 금리와 금융상품을 비교해 보세요.</p>
+            <button onclick="location.href='/deposits'">
+                상품 둘러보기
+            </button>
+        </div>
+
+        <div class="service">
+            <h3>🎁 청년 지원정책</h3>
+            <p>나에게 맞는 청년 지원정책을 찾아보세요.</p>
+            <button onclick="location.href='/youth-policies'">
+                정책 찾아보기
+            </button>
+        </div>
+
+        <div class="service">
+            <h3>🤖 금융상품 추천</h3>
+            <p>나의 금융 목표에 맞는 상품을 탐색해 보세요.</p>
+            <button>추천받기</button>
+        </div>
+
+        <div class="service">
+            <h3>📰 경제 뉴스</h3>
+            <p>최신 경제 소식을 확인해 보세요.</p>
+            <button onclick="location.href='/news'">
+                뉴스 보기
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 MONEY LENS. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
