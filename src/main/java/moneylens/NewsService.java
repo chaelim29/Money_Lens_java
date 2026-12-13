@@ -22,18 +22,18 @@ public class NewsService {
     // 경제 뉴스
     public List<NewsArticle> getEconomyNews() {
         return getNews(
-                "https://www.hankyung.com/feed/economy",
-                "https://news.google.com/rss/search?q=%EA%B2%BD%EC%A0%9C&hl=ko&gl=KR&ceid=KR:ko",
-                "경제"
+            "https://news.google.com/rss/search?q=%EA%B2%BD%EC%A0%9C&hl=ko&gl=KR&ceid=KR:ko",
+            "",
+            "경제"
         );
     }
 
     // 증권 뉴스
     public List<NewsArticle> getStockNews() {
         return getNews(
-                "https://www.hankyung.com/feed/finance",
-                "https://news.google.com/rss/search?q=%EC%A6%9D%EA%B6%8C%20OR%20%EC%A3%BC%EC%8B%9D&hl=ko&gl=KR&ceid=KR:ko",
-                "증권"
+            "https://news.google.com/rss/search?q=%EC%A6%9D%EA%B6%8C%20OR%20%EC%A3%BC%EC%8B%9D&hl=ko&gl=KR&ceid=KR:ko",
+            "",
+            "증권"
         );
     }
 
