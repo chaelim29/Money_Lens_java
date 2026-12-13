@@ -1,162 +1,130 @@
 
-<!DOCTYPE html>
-<html lang="ko" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>경제 뉴스 | MONEY LENS</title>
+package moneylens;
 
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+import com.rometools.rome.feed.synd.SyndEntry;
+import com.rometools.rome.feed.synd.SyndFeed;
+import com.rometools.rome.io.SyndFeedInput;
+import com.rometools.rome.io.XmlReader;
 
-    <style>
-        .news-container {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 20px;
+import org.springframework.stereotype.Service;
+
+import java.net.URL;
+import java.net.URLConnection;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.List;
+
+@Service
+public class NewsService {
+
+    // 경제 뉴스
+    public List<NewsArticle> getEconomyNews() {
+        return getNews(
+                "https://news.google.com/rss/search?q=%EA%B2%BD%EC%A0%9C&hl=ko&gl=KR&ceid=KR:ko",
+                "경제"
+        );
+    }
+
+    // 증권 뉴스
+    public List<NewsArticle> getStockNews() {
+        return getNews(
+                "https://news.google.com/rss/search?q=%EC%A6%9D%EA%B6%8C%20OR%20%EC%A3%BC%EC%8B%9D&hl=ko&gl=KR&ceid=KR:ko",
+                "증권"
+        );
+    }
+
+    // RSS 데이터 가져오기
+    private List<NewsArticle> getNews(
+            String rssUrl,
+            String category) {
+
+        List<NewsArticle> articles = new ArrayList<>();
+
+        try {
+            URL url = new URL(rssUrl);
+            URLConnection connection = url.openConnection();
+
+            connection.setConnectTimeout(10000);
+            connection.setReadTimeout(10000);
+            connection.setRequestProperty(
+                    "User-Agent",
+                    "Mozilla/5.0"
+            );
+
+            try (InputStream stream = connection.getInputStream()) {
+
+                SyndFeedInput input = new SyndFeedInput();
+                SyndFeed feed = input.build(new XmlReader(stream));
+
+                for (SyndEntry entry : feed.getEntries()) {
+
+                    String title = entry.getTitle();
+                    String link = entry.getLink();
+
+                    String description = "";
+
+                    if (entry.getDescription() != null) {
+                        description =
+                                entry.getDescription().getValue();
+                    }
+
+                    if (description != null) {
+                        description = description
+                                .replaceAll("<[^>]*>", " ")
+                                .replaceAll("\\s+", " ")
+                                .trim();
+                    }
+
+                    Date publishedDate = entry.getPublishedDate();
+
+                    if (publishedDate == null) {
+                        publishedDate = entry.getUpdatedDate();
+                    }
+
+                    // Google 뉴스의 출처 정보
+                    String source = "Google 뉴스";
+
+                    if (entry.getSource() != null
+                            && entry.getSource().getTitle() != null) {
+                        source = entry.getSource().getTitle();
+                    }
+
+                    NewsArticle article = new NewsArticle(
+                            title,
+                            link,
+                            description,
+                            publishedDate,
+                            source,
+                            category
+                    );
+
+                    articles.add(article);
+                }
+            }
+
+            System.out.println(
+                    category + " 뉴스 수집 성공: "
+                    + articles.size() + "건"
+            );
+
+        } catch (Exception e) {
+            System.err.println(
+                    category + " 뉴스 수집 실패: " + rssUrl
+            );
+            e.printStackTrace();
         }
 
-        .news-title {
-            margin-bottom: 10px;
-        }
+        articles.sort(
+                Comparator.comparing(
+                        NewsArticle::getPublishedDate,
+                        Comparator.nullsLast(
+                                Comparator.reverseOrder()
+                        )
+                )
+        );
 
-        .news-tabs {
-            display: flex;
-            gap: 12px;
-            margin: 30px 0;
-        }
-
-        .news-tabs a {
-            padding: 12px 24px;
-            border-radius: 8px;
-            text-decoration: none;
-            background: #eee;
-            color: #333;
-        }
-
-        .news-tabs a.active {
-            background: #245c46;
-            color: white;
-        }
-
-        .news-card {
-            padding: 22px;
-            margin-bottom: 16px;
-            border: 1px solid #e5e5e5;
-            border-radius: 12px;
-            background: white;
-        }
-
-        .news-card h3 {
-            margin-top: 0;
-        }
-
-        .news-card h3 a {
-            color: #222;
-            text-decoration: none;
-        }
-
-        .news-card h3 a:hover {
-            color: #245c46;
-        }
-
-        .news-description {
-            color: #666;
-            line-height: 1.6;
-        }
-
-        .news-info {
-            color: #999;
-            font-size: 13px;
-            margin-top: 15px;
-        }
-
-        .empty-news {
-            padding: 40px;
-            text-align: center;
-            color: #777;
-        }
-    </style>
-</head>
-
-<body>
-
-<header>
-    <div class="logo">
-        <a href="/" style="text-decoration:none; color:inherit;">
-            MONEY LENS
-        </a>
-    </div>
-</header>
-
-<main class="news-container">
-
-    <section>
-        <h1 class="news-title">오늘의 금융 뉴스</h1>
-        <p>최신 경제 및 금융 시장 소식을 확인하세요.</p>
-    </section>
-
-    <!-- 뉴스 카테고리 -->
-    <nav class="news-tabs">
-        <a href="/news?category=경제"
-           th:classappend="${category == '경제'} ? 'active'">
-            경제 뉴스
-        </a>
-
-        <a href="/news?category=증권"
-           th:classappend="${category == '증권'} ? 'active'">
-            증권 뉴스
-        </a>
-    </nav>
-
-    <!-- 뉴스 목록 -->
-    <section>
-
-        <div th:if="${#lists.isEmpty(articles)}"
-             class="empty-news">
-            현재 가져올 수 있는 뉴스가 없습니다.
-            잠시 후 다시 확인해 주세요.
-        </div>
-
-        <article class="news-card"
-                 th:each="article : ${articles}">
-
-            <h3>
-                <a th:href="${article.link}"
-                   th:text="${article.title}"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    뉴스 제목
-                </a>
-            </h3>
-
-            <p class="news-description"
-               th:text="${article.description}">
-                뉴스 요약
-            </p>
-
-            <div class="news-info">
-                <span th:text="${article.source}">언론사</span>
-                |
-                <span th:text="${article.publishedDate != null ?
-                    #dates.format(article.publishedDate, 'yyyy-MM-dd HH:mm') :
-                    '날짜 정보 없음'}">
-                    작성일
-                </span>
-            </div>
-
-        </article>
-
-    </section>
-
-    <div style="margin-top:30px;">
-        <a href="/">← 메인으로 돌아가기</a>
-    </div>
-
-</main>
-
-<footer>
-    <p>© 2026 MONEY LENS. All rights reserved.</p>
-</footer>
-
-</body>
-</html>
+        return articles;
+    }
+}
