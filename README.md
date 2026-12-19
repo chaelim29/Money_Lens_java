@@ -4,9 +4,9 @@
 **MONEY LENS**는 금융상품과 청년 지원정책 정보를 한곳에서 탐색하고, AI 금융 상담을 통해 필요한 정보를 이해할 수 있도록 돕는 웹 서비스입니다.
 
 금융감독원 금융상품 API와 온통청년 정책 API를 연동하여 실제 데이터를 제공하며, Google Gemini 기반 RAG(Retrieval-Augmented Generation)를 활용해 금융 관련 질문에 답변합니다.
- 
----
 - https://money-lens-1bg6.onrender.com/
+---
+
 
 ## 1. 프로젝트 소개
 
