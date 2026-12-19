@@ -15,17 +15,20 @@ public class HomeController {
     private final DepositService depositService;
     private final YouthPolicyService youthPolicyService;
     private final NewsService newsService;
+    private final RagService ragService;
 
     private static final int POLICY_PAGE_SIZE = 20;
 
     public HomeController(
             DepositService depositService,
             YouthPolicyService youthPolicyService,
-            NewsService newsService) {
+            NewsService newsService,
+            RagService ragService) {
 
         this.depositService = depositService;
         this.youthPolicyService = youthPolicyService;
         this.newsService = newsService;
+        this.ragService = ragService;
     }
 
     // 메인 화면
@@ -99,25 +102,20 @@ public class HomeController {
             @RequestParam(defaultValue = "1") int page,
             Model model) {
 
-        // 캐시된 전체 정책 가져오기
         List<YouthPolicy> allPolicies =
                 youthPolicyService.getYouthPolicyList();
 
-        // 검색 및 필터링
         List<YouthPolicy> filteredPolicies =
                 youthPolicyService.filterPolicies(
                         allPolicies, keyword, category, age
                 );
 
-        // 검색 결과 개수
         int totalCount = filteredPolicies.size();
 
-        // 전체 페이지 수
         int totalPages = (int) Math.ceil(
                 (double) totalCount / POLICY_PAGE_SIZE
         );
 
-        // 페이지 범위 보정
         int currentPage = Math.max(1, page);
 
         if (totalPages > 0) {
@@ -126,7 +124,6 @@ public class HomeController {
             currentPage = 1;
         }
 
-        // 현재 페이지에 해당하는 데이터만 추출
         int startIndex =
                 (currentPage - 1) * POLICY_PAGE_SIZE;
 
@@ -184,5 +181,20 @@ public class HomeController {
         model.addAttribute("category", category);
 
         return "news";
+    }
+
+    // 금융 AI 상담 페이지
+    @GetMapping("/rag")
+    public String ragPage() {
+        return "rag";
+    }
+
+    // 금융 RAG 질문 처리 API
+    @GetMapping("/api/rag")
+    @ResponseBody
+    public String askRag(
+            @RequestParam String question) {
+
+        return ragService.askQuestion(question);
     }
 }

@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>금융 AI 상담 | MONEY LENS</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f8f5;
+            color: #26352b;
+        }
+
+        header {
+            background: white;
+            padding: 20px 8%;
+            border-bottom: 1px solid #e5ebe5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #16834a;
+            margin: 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #444;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .intro h1 {
+            font-size: 30px;
+            color: #16834a;
+        }
+
+        .intro p {
+            color: #777;
+            line-height: 1.7;
+        }
+
+        .chat-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .question-label {
+            font-weight: bold;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        textarea {
+            width: 100%;
+            height: 110px;
+            border: 1px solid #dce5dc;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 15px;
+            resize: vertical;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #16834a;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #16834a;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #116b3c;
+        }
+
+        button:disabled {
+            background: #9bb9a5;
+            cursor: wait;
+        }
+
+        .answer-box {
+            display: none;
+            margin-top: 25px;
+            padding: 25px;
+            background: #f1f8f2;
+            border-radius: 12px;
+            line-height: 1.8;
+        }
+
+        .answer-box h3 {
+            color: #16834a;
+            margin-top: 0;
+        }
+
+        #answer {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .examples {
+            margin-top: 25px;
+            color: #777;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .examples span {
+            display: inline-block;
+            background: #f1f5f1;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin: 4px;
+            cursor: pointer;
+        }
+
+        .examples span:hover {
+            background: #dcefe1;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px;
+            }
+
+            nav a {
+                margin-left: 8px;
+                font-size: 12px;
+            }
+
+            .chat-box {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>MONEY LENS</h2>
+
+    <nav>
+        <a href="/">홈</a>
+        <a href="/deposits">예금·적금</a>
+        <a href="/youth-policies">청년정책</a>
+        <a href="/news">경제뉴스</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="intro">
+        <h1>AI 금융 상담</h1>
+        <p>
+            금융 상품과 청년 지원 정책에 대해 질문해 보세요.<br>
+            금융 자료를 검색하고 AI가 이해하기 쉽게 설명해 드립니다.
+        </p>
+    </div>
+
+    <div class="chat-box">
+
+        <label class="question-label" for="question">
+            무엇이 궁금하신가요?
+        </label>
+
+        <textarea
+            id="question"
+            placeholder="예: 사회초년생에게 적합한 예금 상품을 알려줘."
+        ></textarea>
+
+        <button id="askButton" onclick="askQuestion()">
+            AI에게 질문하기
+        </button>
+
+        <div class="answer-box" id="answerBox">
+            <h3>AI 답변</h3>
+            <div id="answer"></div>
+        </div>
+
+        <div class="examples">
+            <strong>이런 질문을 해보세요.</strong><br>
+
+            <span onclick="setQuestion('사회초년생에게 적합한 예금 상품은?')">
+                사회초년생 예금 추천
+            </span>
+
+            <span onclick="setQuestion('금리가 3% 이상인 적금 상품을 알려줘.')">
+                고금리 적금 찾기
+            </span>
+
+            <span onclick="setQuestion('청년이 신청할 수 있는 금융 지원 정책은?')">
+                청년 금융 지원 정책
+            </span>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    function setQuestion(question) {
+        document.getElementById("question").value = question;
+    }
+
+    async function askQuestion() {
+
+        const question =
+            document.getElementById("question").value.trim();
+
+        const button =
+            document.getElementById("askButton");
+
+        const answerBox =
+            document.getElementById("answerBox");
+
+        const answer =
+            document.getElementById("answer");
+
+        if (!question) {
+            alert("질문을 입력해 주세요.");
+            return;
+        }
+
+        button.disabled = true;
+        button.innerText = "금융 자료 검색 및 답변 생성 중...";
+
+        answerBox.style.display = "block";
+        answer.innerText = "잠시만 기다려 주세요.";
+
+        try {
+
+            const response = await fetch(
+                "/api/rag?question=" + encodeURIComponent(question)
+            );
+
+            if (!response.ok) {
+                throw new Error("서버 응답 오류");
+            }
+
+            const result = await response.text();
+
+            answer.innerText = result;
+
+        } catch (error) {
+
+            answer.innerText =
+                "답변을 가져오지 못했습니다. 잠시 후 다시 시도해 주세요.";
+
+            console.error(error);
+
+        } finally {
+
+            button.disabled = false;
+            button.innerText = "AI에게 질문하기";
+
+        }
+    }
+
+</script>
+
+</body>
+</html>
