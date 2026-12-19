@@ -10,16 +10,42 @@ body {
     color: #26352b;
 }
 
+/* 헤더 */
 header {
+    width: 100%;
+    height: 70px;
     background-color: white;
-    padding: 24px 8%;
+    padding: 0 8%;
     border-bottom: 1px solid #e5eee5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.logo {
+/* 로고 */
+.logo a {
     color: #198754;
     font-size: 26px;
     font-weight: bold;
+    text-decoration: none;
+}
+
+/* 상단 메뉴 */
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.main-nav a {
+    color: #26352b;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.main-nav a:hover {
+    color: #198754;
 }
 
 main {

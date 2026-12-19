@@ -13,15 +13,53 @@
 
         body {
             margin: 0;
-            padding: 40px 20px;
+            padding: 0;
             font-family: Arial, sans-serif;
             background: #f5f8f5;
             color: #222;
         }
 
+        /* 상단 헤더 */
+        .main-header {
+            width: 100%;
+            height: 70px;
+            background: #ffffff;
+            border-bottom: 1px solid #e5eae6;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-inner {
+            width: 100%;
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .main-header .logo {
+            color: #176b45;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .home-link {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .home-link:hover {
+            color: #176b45;
+        }
+
         .container {
             max-width: 1000px;
             margin: auto;
+            padding: 40px 20px;
         }
 
         .logo {
@@ -219,7 +257,7 @@
         }
 
         @media (max-width: 600px) {
-            body {
+            .container {
                 padding: 25px 15px;
             }
 
@@ -240,12 +278,15 @@
 
 <body>
 
-<div class="container">
-
-    <header>
+<!-- 상단 전체 너비 헤더 -->
+<header class="main-header">
+    <div class="header-inner">
         <div class="logo">MONEY LENS</div>
-        <a href="/">홈으로 →</a>
-    </header>
+        <a href="/" class="home-link">홈으로 →</a>
+    </div>
+</header>
+
+<div class="container">
 
     <h1>청년정책 찾기</h1>
 
@@ -418,10 +459,10 @@
         <!-- 이전 페이지 -->
         <a th:if="${currentPage > 1}"
            th:href="@{/youth-policies(
-               keyword=${keyword},
-               category=${category},
-               age=${age},
-               page=${currentPage - 1}
+                keyword=${keyword},
+                category=${category},
+                age=${age},
+                page=${currentPage - 1}
            )}">
             이전
         </a>
@@ -430,10 +471,10 @@
         <th:block th:each="i : ${#numbers.sequence(1, totalPages)}">
 
             <a th:href="@{/youth-policies(
-                    keyword=${keyword},
-                    category=${category},
-                    age=${age},
-                    page=${i}
+                     keyword=${keyword},
+                     category=${category},
+                     age=${age},
+                     page=${i}
                 )}"
                th:text="${i}"
                th:classappend="${currentPage == i} ? 'active' : ''">
@@ -445,10 +486,10 @@
         <!-- 다음 페이지 -->
         <a th:if="${currentPage < totalPages}"
            th:href="@{/youth-policies(
-               keyword=${keyword},
-               category=${category},
-               age=${age},
-               page=${currentPage + 1}
+                keyword=${keyword},
+                category=${category},
+                age=${age},
+                page=${currentPage + 1}
            )}">
             다음
         </a>
