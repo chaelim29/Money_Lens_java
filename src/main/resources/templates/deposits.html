@@ -4,271 +4,235 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>예금·적금 비교 | MONEY LENS</title>
+    <title>청년정책 | MONEY LENS</title>
 
     <style>
         * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
         }
 
         body {
-            font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
-            background: #F6F8F6;
-            color: #222D25;
+            margin: 0;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            background: #f5f8f5;
+            color: #222;
         }
 
-        header {
-            background: white;
-            border-bottom: 1px solid #E8EEE9;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .container {
+            max-width: 1000px;
+            margin: auto;
         }
 
         .logo {
-            font-size: 25px;
-            font-weight: 800;
-            color: #176B42;
-            letter-spacing: -1px;
+            color: #15945a;
+            font-size: 28px;
+            font-weight: bold;
         }
 
-        header a {
-            text-decoration: none;
-            color: #526258;
-            font-size: 14px;
-            font-weight: 600;
+        h1 {
+            margin-top: 40px;
+            font-size: 30px;
         }
 
-        main {
-            max-width: 1050px;
-            margin: 55px auto;
-            padding: 0 25px;
+        .subtitle {
+            color: #777;
+            margin-bottom: 30px;
         }
 
-        .intro {
-            margin-bottom: 35px;
-        }
-
-        .intro-label {
-            color: #268653;
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-
-        h2 {
-            font-size: 32px;
-            letter-spacing: -1.5px;
-            margin-bottom: 12px;
-        }
-
-        .description {
-            color: #849087;
-            font-size: 15px;
-        }
-
-        .filter-box {
+        .search-box {
             background: white;
-            border: 1px solid #E7ECE8;
-            border-radius: 18px;
-            padding: 28px;
-            margin-bottom: 35px;
-            box-shadow: 0 4px 15px rgba(30, 70, 45, 0.03);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
         }
 
-        .filter-title {
-            font-size: 17px;
-            font-weight: 700;
+        .filter-group {
             margin-bottom: 20px;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 15px 18px;
-            border: 1px solid #DCE5DE;
-            border-radius: 10px;
-            font-size: 14px;
-            outline: none;
-            margin-bottom: 25px;
-        }
-
-        .search-input:focus {
-            border-color: #268653;
-        }
-
-        .filter-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
         }
 
         .filter-group label {
             display: block;
-            font-size: 13px;
-            font-weight: 700;
+            font-weight: bold;
             margin-bottom: 10px;
-            color: #536158;
         }
 
-        select {
+        input, select {
             width: 100%;
             padding: 13px;
-            border: 1px solid #DCE5DE;
-            border-radius: 9px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
             background: white;
-            color: #34443A;
-            font-size: 14px;
-            cursor: pointer;
         }
 
-        .button-area {
+        input:focus, select:focus {
+            outline: none;
+            border-color: #15945a;
+        }
+
+        .filter-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .button-group {
             display: flex;
             gap: 10px;
-            margin-top: 25px;
+            margin-top: 10px;
         }
 
-        .search-button {
-            background: #176B42;
-            color: white;
+        button {
             border: none;
-            border-radius: 9px;
-            padding: 13px 30px;
-            font-weight: 700;
+            padding: 13px 25px;
+            border-radius: 8px;
+            font-size: 15px;
             cursor: pointer;
         }
 
-        .search-button:hover {
-            background: #105333;
+        .search-btn {
+            background: #15945a;
+            color: white;
         }
 
-        .reset-button {
-            text-decoration: none;
-            color: #66736A;
-            border: 1px solid #DCE5DE;
-            padding: 13px 22px;
-            border-radius: 9px;
-            font-size: 14px;
+        .search-btn:hover {
+            background: #107b49;
         }
 
-        .result-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .reset-btn {
+            background: #edf2ee;
+            color: #555;
+        }
+
+        .count {
             margin-bottom: 20px;
+            font-weight: bold;
+            color: #15945a;
         }
 
-        .result-header h3 {
-            font-size: 21px;
-        }
-
-        .result-count {
-            font-size: 14px;
-            color: #7C8980;
-        }
-
-        .result-count strong {
-            color: #176B42;
-        }
-
-        .product-card {
+        .policy-card {
             background: white;
-            border: 1px solid #E7ECE8;
-            border-radius: 15px;
             padding: 25px;
-            margin-bottom: 15px;
-            transition: 0.2s;
-        }
-
-        .product-card:hover {
-            border-color: #A8CDB4;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(30, 70, 45, 0.06);
-        }
-
-        .bank-name {
-            color: #7A887E;
-            font-size: 13px;
-            margin-bottom: 10px;
-        }
-
-        .product-name {
-            font-size: 19px;
-            font-weight: 700;
             margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
         }
 
-        .rate-area {
-            display: flex;
-            gap: 50px;
-            padding: 18px 20px;
-            background: #F5F9F5;
-            border-radius: 10px;
-            margin-bottom: 17px;
-        }
-
-        .rate-label {
-            font-size: 12px;
-            color: #7C8980;
-            margin-bottom: 7px;
-        }
-
-        .rate-value {
-            font-size: 22px;
-            font-weight: 700;
-            color: #34443A;
-        }
-
-        .max-rate {
-            color: #16834C;
-        }
-
-        .period {
+        .category {
+            display: inline-block;
+            background: #e8f6ee;
+            color: #15945a;
+            padding: 7px 12px;
+            border-radius: 20px;
             font-size: 13px;
-            color: #78857B;
+            margin-bottom: 12px;
+        }
+
+        .policy-card h2 {
+            font-size: 21px;
+            margin: 5px 0 18px;
+        }
+
+        .content {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            white-space: pre-line;
+        }
+
+        .info {
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            line-height: 2;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .info strong {
+            color: #333;
+        }
+
+        .apply {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 11px 20px;
+            background: #15945a;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .apply:hover {
+            background: #107b49;
         }
 
         .empty {
             background: white;
+            padding: 40px;
             border-radius: 15px;
-            padding: 60px 20px;
             text-align: center;
-            color: #849087;
+            color: #777;
         }
 
-        footer {
-            text-align: center;
-            padding: 35px;
-            color: #A0AAA2;
-            font-size: 12px;
+        /* 페이지네이션 */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 35px 0;
         }
 
-        @media (max-width: 650px) {
-            header {
-                padding: 18px 20px;
+        .pagination a {
+            display: inline-block;
+            min-width: 38px;
+            padding: 10px 13px;
+            text-align: center;
+            text-decoration: none;
+            color: #555;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .pagination a.active {
+            background: #15945a;
+            color: white;
+            border-color: #15945a;
+            font-weight: bold;
+        }
+
+        .pagination a:hover:not(.active) {
+            background: #e8f6ee;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #15945a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
             }
 
-            main {
-                margin: 35px auto;
-                padding: 0 16px;
-            }
-
-            h2 {
-                font-size: 25px;
-            }
-
-            .filter-grid {
+            .filter-row {
                 grid-template-columns: 1fr;
             }
 
-            .filter-box {
-                padding: 20px;
+            .button-group button {
+                flex: 1;
             }
 
-            .rate-area {
-                gap: 25px;
+            .policy-card {
+                padding: 20px;
             }
         }
     </style>
@@ -276,147 +240,226 @@
 
 <body>
 
-<header>
-    <div class="logo">MONEY LENS</div>
-    <a href="/">홈으로 →</a>
-</header>
+<div class="container">
 
-<main>
+    <header>
+        <div class="logo">MONEY LENS</div>
+        <a href="/">홈으로 →</a>
+    </header>
 
-    <section class="intro">
-        <div class="intro-label">FINANCIAL PRODUCT</div>
-        <h2>예금·적금 비교</h2>
-        <p class="description">
-            나에게 맞는 금융상품과 금리를 한눈에 비교해 보세요.
-        </p>
-    </section>
+    <h1>청년정책 찾기</h1>
 
-    <section class="filter-box">
+    <p class="subtitle">
+        나에게 필요한 청년 지원 정책을 한눈에 확인해 보세요.
+    </p>
 
-        <div class="filter-title">금융상품 검색</div>
+    <!-- 검색 및 필터 -->
+    <form action="/youth-policies"
+          method="get"
+          class="search-box">
 
-        <form action="/deposits" method="get">
+        <div class="filter-group">
+            <label for="keyword">정책명 검색</label>
 
-            <input
-                    class="search-input"
-                    type="text"
-                    name="keyword"
-                    placeholder="은행명 또는 상품명을 검색하세요."
-                    th:value="${keyword}"
-            >
-
-            <div class="filter-grid">
-
-                <div class="filter-group">
-                    <label>금융상품 유형</label>
-                    <select name="type">
-                        <option value="예금"
-                                th:selected="${type == '예금'}">예금</option>
-                        <option value="적금"
-                                th:selected="${type == '적금'}">적금</option>
-                    </select>
-                </div>
-
-                <div class="filter-group">
-                    <label>금리 조건</label>
-                    <select name="minRate">
-                        <option value="0" th:selected="${minRate == 0}">전체 금리</option>
-                        <option value="2" th:selected="${minRate == 2}">2% 이상</option>
-                        <option value="3" th:selected="${minRate == 3}">3% 이상</option>
-                        <option value="4" th:selected="${minRate == 4}">4% 이상</option>
-                    </select>
-                </div>
-
-                <div class="filter-group">
-                    <label>가입 기간</label>
-                    <select name="period">
-                        <option value="전체"
-                                th:selected="${period == '전체'}">전체 기간</option>
-                        <option value="6"
-                                th:selected="${period == '6'}">6개월</option>
-                        <option value="12"
-                                th:selected="${period == '12'}">12개월</option>
-                        <option value="24"
-                                th:selected="${period == '24'}">24개월</option>
-                        <option value="36"
-                                th:selected="${period == '36'}">36개월</option>
-                    </select>
-                </div>
-
-            </div>
-
-            <div class="button-area">
-                <button class="search-button" type="submit">
-                    검색하기
-                </button>
-                <a class="reset-button" href="/deposits">
-                    초기화
-                </a>
-            </div>
-
-        </form>
-    </section>
-
-    <section>
-
-        <div class="result-header">
-            <h3>금융상품 목록</h3>
-            <div class="result-count">
-                검색 결과
-                <strong th:text="${#lists.size(products)}">0</strong>개
-            </div>
+            <input type="text"
+                   id="keyword"
+                   name="keyword"
+                   placeholder="찾고 싶은 정책명을 입력하세요."
+                   th:value="${keyword}">
         </div>
 
-        <div class="empty" th:if="${#lists.isEmpty(products)}">
-            조건에 맞는 금융상품이 없습니다.
+        <div class="filter-row">
+
+            <div class="filter-group">
+                <label for="category">정책 분야</label>
+
+                <select id="category" name="category">
+
+                    <option value="전체"
+                            th:selected="${category == '전체'}">
+                        전체 분야
+                    </option>
+
+                    <option value="일자리"
+                            th:selected="${category == '일자리'}">
+                        일자리
+                    </option>
+
+                    <option value="주거"
+                            th:selected="${category == '주거'}">
+                        주거
+                    </option>
+
+                    <option value="교육"
+                            th:selected="${category == '교육'}">
+                        교육
+                    </option>
+
+                    <option value="복지·문화"
+                            th:selected="${category == '복지·문화'}">
+                        복지·문화
+                    </option>
+
+                    <option value="참여·권리"
+                            th:selected="${category == '참여·권리'}">
+                        참여·권리
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="age">만 나이</label>
+
+                <input type="number"
+                       id="age"
+                       name="age"
+                       min="0"
+                       max="100"
+                       placeholder="예: 24"
+                       th:value="${age == '전체' ? '' : age}">
+            </div>
+
         </div>
 
-        <div th:each="product : ${products}" class="product-card">
+        <div class="button-group">
 
-            <div class="bank-name"
-                 th:text="${product.bankName}">
-                은행명
-            </div>
+            <button type="submit" class="search-btn">
+                검색하기
+            </button>
 
-            <div class="product-name"
-                 th:text="${product.productName}">
-                상품명
-            </div>
+            <button type="button"
+                    class="reset-btn"
+                    onclick="location.href='/youth-policies'">
+                초기화
+            </button>
 
-            <div class="rate-area">
+        </div>
+
+    </form>
+
+    <!-- 검색 결과 -->
+    <div class="count">
+        조회된 정책 :
+        <span th:text="${totalCount}">0</span>개
+    </div>
+
+    <!-- 정책 목록 -->
+    <div th:if="${not #lists.isEmpty(youthPolicies)}">
+
+        <div class="policy-card"
+             th:each="policy : ${youthPolicies}">
+
+            <span class="category"
+                  th:text="${policy.policyCategory}">
+                정책 분야
+            </span>
+
+            <h2 th:text="${policy.policyName}">
+                정책명
+            </h2>
+
+            <p class="content"
+               th:text="${policy.supportContent}">
+                지원 내용
+            </p>
+
+            <div class="info">
 
                 <div>
-                    <div class="rate-label">기본 금리</div>
-                    <div class="rate-value"
-                         th:text="|${product.baseRate}%|">
-                        3.00%
-                    </div>
+                    <strong>운영기관 :</strong>
+                    <span th:text="${policy.operatingOrganization}">
+                        운영기관
+                    </span>
                 </div>
 
                 <div>
-                    <div class="rate-label">최고 금리</div>
-                    <div class="rate-value max-rate"
-                         th:text="|${product.maxRate}%|">
-                        4.00%
-                    </div>
+                    <strong>신청 기간 :</strong>
+                    <span th:text="${policy.applicationPeriod}">
+                        신청 기간
+                    </span>
+                </div>
+
+                <div>
+                    <strong>지원 연령 :</strong>
+                    <span th:text="${policy.targetAge}">
+                        지원 연령
+                    </span>
                 </div>
 
             </div>
 
-            <div class="period"
-                 th:text="|가입 기간 · ${product.saveTerm}개월|">
-                가입 기간
-            </div>
+            <a th:if="${not #strings.isEmpty(policy.applicationUrl)}"
+               th:href="${policy.applicationUrl}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="apply">
+                신청 및 자세히 보기 →
+            </a>
 
         </div>
 
-    </section>
+    </div>
 
-</main>
+    <!-- 검색 결과 없음 -->
+    <div class="empty"
+         th:if="${#lists.isEmpty(youthPolicies)}">
 
-<footer>
-    MONEY LENS · 청년 맞춤형 금융정보 큐레이터
-</footer>
+        검색 조건에 맞는 청년정책이 없습니다.
+        <br><br>
+        검색어 또는 필터 조건을 변경해 보세요.
+
+    </div>
+
+    <!-- 페이지 이동 -->
+    <div class="pagination"
+         th:if="${totalPages > 1}">
+
+        <!-- 이전 페이지 -->
+        <a th:if="${currentPage > 1}"
+           th:href="@{/youth-policies(
+               keyword=${keyword},
+               category=${category},
+               age=${age},
+               page=${currentPage - 1}
+           )}">
+            이전
+        </a>
+
+        <!-- 페이지 번호 -->
+        <th:block th:each="i : ${#numbers.sequence(1, totalPages)}">
+
+            <a th:href="@{/youth-policies(
+                    keyword=${keyword},
+                    category=${category},
+                    age=${age},
+                    page=${i}
+                )}"
+               th:text="${i}"
+               th:classappend="${currentPage == i} ? 'active' : ''">
+                1
+            </a>
+
+        </th:block>
+
+        <!-- 다음 페이지 -->
+        <a th:if="${currentPage < totalPages}"
+           th:href="@{/youth-policies(
+               keyword=${keyword},
+               category=${category},
+               age=${age},
+               page=${currentPage + 1}
+           )}">
+            다음
+        </a>
+
+    </div>
+
+    <a href="/" class="back">
+        ← 메인으로 돌아가기
+    </a>
+
+</div>
 
 </body>
 </html>
